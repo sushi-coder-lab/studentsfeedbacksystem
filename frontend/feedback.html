@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Feedbacks</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+        <div class="logo">
+            Student Feedback Manager
+        </div>
+
+        <ul class="nav-links">
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+            <li>
+                <a href="feedback.html" class="active">Feedbacks</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Page Header -->
+
+    <section class="feedback-header">
+        <h1>Student Feedbacks</h1>
+        <p>View all submitted feedback from students.</p>
+    </section>
+
+    <!-- Stats -->
+
+    <section class="stats-section">
+        <div class="stats-card">
+            <h2 id="totalFeedbacks">0</h2>
+            <p>Total Feedbacks</p>
+        </div>
+    </section>
+
+    <!-- Empty State -->
+
+    <section id="emptyState">
+        <div class="empty-box">
+            <h2>No Feedback Yet</h2>
+            <p>Submit your first feedback from the Home page.</p>
+        </div>
+    </section>
+
+    <!-- Feedback List -->
+    <section id="feedbackContainer" class="feedback-container"></section>                  <!-- Dynamic Feedback Cards Will Come Here -->
+
+    <script src="./js/getFeedback.js"></script>
+</body>
+</html>
