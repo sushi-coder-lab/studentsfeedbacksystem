@@ -39,7 +39,7 @@ form.addEventListener("submit", async (e) => {
 
   try {
     const response = await fetch(
-      "http://localhost:3000/api/feedback",
+      "https://studentsfeedbacksystem.onrender.com/feedback",
       {
         method: "POST",
         headers: {
