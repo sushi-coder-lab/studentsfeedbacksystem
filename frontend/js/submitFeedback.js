@@ -24,6 +24,7 @@ stars.forEach((star) => {
 // Form Submit
 
 const form = document.getElementById("feedbackForm");
+const API_URL = "/api/feedback";
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -39,7 +40,7 @@ form.addEventListener("submit", async (e) => {
 
   try {
     const response = await fetch(
-      "https://studentsfeedbacksystem.onrender.com/feedback",
+      API_URL,
       {
         method: "POST",
         headers: {
@@ -47,7 +48,7 @@ form.addEventListener("submit", async (e) => {
         },
         body: JSON.stringify({
           name,
-          rating,
+          rating: Number(rating),
           comment,
         }),
       }
@@ -58,6 +59,7 @@ form.addEventListener("submit", async (e) => {
 
     form.reset();
 
+    selectedRating = 0;
     ratingInput.value = 0;
 
     stars.forEach((star) => {

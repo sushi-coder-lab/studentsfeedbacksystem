@@ -2,34 +2,27 @@ const feedbackContainer = document.getElementById("feedbackContainer");
 
 const totalFeedbacks = document.getElementById("totalFeedbacks");
 
-const emptyState =
-  document.getElementById(
-    "emptyState"
-  );
+const emptyState = document.getElementById("emptyState");
+
+const API_URL = "/api/feedback";
 
 async function loadFeedbacks() {
   try {
     const response = await fetch(
-      "https://studentsfeedbacksystem.onrender.com/feedback"
+      API_URL
     );
 
-    const feedbacks =
-      await response.json();
-
-    totalFeedbacks.textContent =
-      feedbacks.length;
+    const feedbacks = await response.json();
+    totalFeedbacks.textContent = feedbacks.length;
 
     if (feedbacks.length === 0) {
       emptyState.style.display = "block";
-
       return;
     }
 
-    emptyState.style.display =
-      "none";
+    emptyState.style.display ="none";
 
-    feedbackContainer.innerHTML =
-      "";
+    feedbackContainer.innerHTML = "";
 
     feedbacks.forEach(
       (feedback) => {
